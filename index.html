@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Edugram — Visual Micro-Learning Feed</title>
+  <meta name="description" content="An interactive visual micro-learning platform designed with a familiar photo-feed interface featuring live science simulations, diagram concept tags, study carousels, micro-lecture reels, and flashcard decks." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5' fill='%23fff'/%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Ccircle cx='17.6' cy='6.6' r='1.2' fill='%23000' stroke='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="ig-light">
+  <div id="app" class="ig-app">
+    <!-- Mobile Top Header (< 768px) -->
+    <header id="mobile-header" class="ig-mobile-header" aria-label="Mobile navigation">
+      <button id="mobile-logo-btn" class="ig-logo-btn" aria-label="Edugram Home">
+        <span class="ig-wordmark-wrap" id="mobile-wordmark"></span>
+      </button>
+      <div class="ig-mobile-header-right">
+        <div class="ig-mobile-search-box">
+          <span class="ig-mobile-search-icon" id="mobile-search-icon"></span>
+          <input id="mobile-search-input" type="search" placeholder="Search lessons, #topics..." autocomplete="off" aria-label="Search lessons" />
+        </div>
+        <button id="mobile-notif-btn" class="ig-icon-btn" aria-label="Notifications">
+          <span id="mobile-notif-icon"></span>
+          <span id="mobile-notif-dot" class="ig-notif-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Desktop / Tablet Left Navigation Sidebar -->
+    <aside id="left-sidebar" class="ig-sidebar" aria-label="Primary navigation">
+      <div class="ig-sidebar-top">
+        <button id="sidebar-logo-btn" class="ig-sidebar-logo" aria-label="Edugram Home">
+          <span class="ig-logo-full" id="sidebar-wordmark"></span>
+          <span class="ig-logo-glyph" id="sidebar-glyph"></span>
+        </button>
+
+        <nav class="ig-nav-list" id="primary-nav" aria-label="Main sections">
+          <!-- Populated by app.js -->
+        </nav>
+      </div>
+
+      <div class="ig-sidebar-bottom">
+        <button id="nav-drill-btn" class="ig-nav-item" data-tooltip="Daily Flashcard Drill">
+          <span class="ig-nav-icon" id="drill-nav-icon"></span>
+          <span class="ig-nav-label">Daily Drill</span>
+        </button>
+        <div class="ig-more-anchor">
+          <button id="nav-more-btn" class="ig-nav-item" aria-haspopup="menu" aria-expanded="false" data-tooltip="More">
+            <span class="ig-nav-icon" id="more-nav-icon"></span>
+            <span class="ig-nav-label">More</span>
+          </button>
+          <div id="more-popover" class="ig-more-popover hidden" role="menu">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Slide-out Drawers (Search & Notifications) -->
+    <div id="drawer-backdrop" class="ig-drawer-backdrop hidden" aria-hidden="true"></div>
+    <section id="search-drawer" class="ig-slide-drawer hidden" aria-label="Search lessons">
+      <div class="ig-drawer-header">
+        <h2 class="ig-drawer-title">Search</h2>
+        <div class="ig-drawer-search-wrap">
+          <span class="ig-drawer-search-ico" id="drawer-search-ico"></span>
+          <input id="drawer-search-input" type="text" placeholder="Search concepts, formulas, educators..." autocomplete="off" />
+          <button id="drawer-search-clear" class="ig-search-clear hidden" aria-label="Clear search">&times;</button>
+        </div>
+      </div>
+      <div id="search-drawer-body" class="ig-drawer-body"></div>
+    </section>
+
+    <section id="notif-drawer" class="ig-slide-drawer hidden" aria-label="Notifications">
+      <div class="ig-drawer-header ig-drawer-header-simple">
+        <h2 class="ig-drawer-title">Notifications</h2>
+      </div>
+      <div id="notif-drawer-body" class="ig-drawer-body"></div>
+    </section>
+
+    <!-- Main View Mount -->
+    <main id="main-content" class="ig-main" role="main">
+      <!-- Views dynamically rendered here: Home, Explore, Reels, Messages, Profile -->
+    </main>
+
+    <!-- Mobile Bottom Tab Bar (< 768px) -->
+    <nav id="mobile-bottom-nav" class="ig-mobile-bottom-nav" aria-label="Bottom navigation">
+      <!-- Populated by app.js -->
+    </nav>
+  </div>
+
+  <!-- Fullscreen Story Viewer Modal -->
+  <div id="story-modal" class="ig-story-overlay hidden" role="dialog" aria-modal="true" aria-label="Story lesson viewer"></div>
+
+  <!-- Post Detail / Comments Modal -->
+  <div id="post-modal" class="ig-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Lesson details"></div>
+
+  <!-- Create New Study Post Modal -->
+  <div id="create-modal" class="ig-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Create new study post"></div>
+
+  <!-- Share / Send to Study Group Modal -->
+  <div id="share-modal" class="ig-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Share lesson"></div>
+
+  <!-- Action Sheet / Post Options Modal -->
+  <div id="options-modal" class="ig-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Post options"></div>
+
+  <!-- Flashcard Review / Study Stats Modal -->
+  <div id="utility-modal" class="ig-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Study tool"></div>
+
+  <!-- Instagram-style Bottom Toast Notification -->
+  <div id="ig-toast" class="ig-toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./simulations.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
